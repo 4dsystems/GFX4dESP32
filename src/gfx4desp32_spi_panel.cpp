@@ -128,8 +128,8 @@ esp_lcd_panel_handle_t gfx4desp32_spi_panel::__begin() {
         spi_bus_initialize(GEN4_35CT_SPI_HOST, &bus_config, SPI_DMA_CH_AUTO);
 
         esp_lcd_panel_io_spi_config_t io_config = {};
-        io_config.dc_gpio_num = panelPin_DC;
-        io_config.cs_gpio_num = panelPin_CS;
+        io_config.dc_gpio_num = (gpio_num_t)panelPin_DC;
+        io_config.cs_gpio_num = (gpio_num_t)panelPin_CS;
         if (changePCLK) {
             io_config.pclk_hz = PCLKval;
             changePCLK = false;
@@ -147,8 +147,12 @@ esp_lcd_panel_handle_t gfx4desp32_spi_panel::__begin() {
         delay(100);
 
         esp_lcd_panel_dev_config_t panel_config = {};
-        panel_config.reset_gpio_num = panelPin_RST;
+        panel_config.reset_gpio_num = (gpio_num_t)panelPin_RST;
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+        panel_config.rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR;
+#else
         panel_config.color_space = LCD_RGB_ENDIAN_BGR;
+#endif
         panel_config.bits_per_pixel = 16;
         esp_lcd_new_panel_st7789(io_handle, &panel_config, &panel_handle);
 
@@ -174,8 +178,8 @@ esp_lcd_panel_handle_t gfx4desp32_spi_panel::__begin() {
         ESP_ERROR_CHECK(spi_bus_initialize(GEN4_35CT_SPI_HOST, &bus_config, SPI_DMA_CH_AUTO));
 
         esp_lcd_panel_io_spi_config_t io_config = {};
-        io_config.dc_gpio_num = -1/*panelPin_DC*/;
-        io_config.cs_gpio_num = panelPin_CS;
+        io_config.dc_gpio_num = (gpio_num_t)-1/*panelPin_DC*/;
+        io_config.cs_gpio_num = (gpio_num_t)panelPin_CS;
         if (changePCLK) {
             io_config.pclk_hz = PCLKval;
             changePCLK = false;
@@ -193,8 +197,12 @@ esp_lcd_panel_handle_t gfx4desp32_spi_panel::__begin() {
             &io_config, &io_handle));
 
         esp_lcd_panel_dev_config_t panel_config = {};
-        panel_config.reset_gpio_num = panelPin_RST;
+        panel_config.reset_gpio_num = (gpio_num_t)panelPin_RST;
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+        panel_config.rgb_ele_order = LCD_RGB_ELEMENT_ORDER_BGR;
+#else
         panel_config.color_space = /*ESP_LCD_COLOR_SPACE_BGR*/LCD_RGB_ENDIAN_BGR;
+#endif
         panel_config.bits_per_pixel = 16;
         panel_config.vendor_config = (vendor_config_t*)&vendor_config;
 
