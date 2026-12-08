@@ -36,7 +36,7 @@
 #include "jpeg_decoder4D.h"
 
 #include "rom/cache.h"
-#include "esp_async_memcpy.h"
+//#include "esp_async_memcpy.h"
 
 //**** Uncomment below if LittleFS File sysem is used instead of uSD ****
 // #define USE_LITTLEFS_FILE_SYSTEM
@@ -463,8 +463,8 @@ static const uint16_t RGB3322565[] = {
 class gfx4desp32 : public Print {
 
 private:
-    async_memcpy_config_t AMconfig;//ASYNC_MEMCPY_DEFAULT_CONFIG();
-    async_memcpy_handle_t AMdriver = NULL;
+    //async_memcpy_config_t AMconfig;//ASYNC_MEMCPY_DEFAULT_CONFIG();
+    //async_memcpy_handle_t AMdriver = NULL;
 	const char* TAG = "gfx4desp32";
     uint16_t width;
     uint16_t height;

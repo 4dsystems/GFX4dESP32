@@ -1624,7 +1624,7 @@ void gfx4desp32_rgb_panel::pushColors(uint16_t* color_data, uint32_t len) {
         pto = tpto + (GRAMypos * __scrWidth) +
             (GRAMxpos << 1); // set pointer to frame buffer
         while (pcheight--) {
-            MemCopy(pto, pfrom, pcwidth << 1); // copy 'from' to 'to'
+            memcpy(pto, pfrom, pcwidth << 1); // copy 'from' to 'to'
             GRAMypos++;
             pto = tpto + (GRAMypos * __scrWidth) +
                 (GRAMxpos << 1); // set new frame buffer pointer

@@ -159,22 +159,22 @@ void gfx4desp32::begin(String ips, int pval, bool backLightStartOn) {
         Contrast(BK_LIGHT_STARTUP_LEVEL);
     }
 	JPEGinp = (uint8_t*)heap_caps_malloc(32*1024, MALLOC_CAP_DMA);
-	AMconfig = ASYNC_MEMCPY_DEFAULT_CONFIG();
-	AMconfig.backlog = 64;
+	//AMconfig = ASYNC_MEMCPY_DEFAULT_CONFIG();
+	//AMconfig.backlog = 64;
     //AMconfig.flags = 0;
 	//AMconfig.sram_trans_align = 8;
 	//AMconfig.psram_trans_align = 8;
 	//AMconfig.dma_burst_size  = 1024;
-    esp_async_memcpy_install_gdma_ahb(&AMconfig, &AMdriver);
+    //esp_async_memcpy_install_gdma_ahb(&AMconfig, &AMdriver);
 }
 
-void gfx4desp32::MemCopy(void* to, void* from, uint32_t len){
-	esp_async_memcpy(AMdriver, to, from, len, NULL, NULL);
-}
+//void gfx4desp32::MemCopy(void* to, void* from, uint32_t len){
+//	esp_async_memcpy(AMdriver, to, from, len, NULL, NULL);
+//}
 
-void gfx4desp32::MemCopy(uint8_t* to, uint8_t* from, uint32_t len){
-	esp_async_memcpy(AMdriver, to, from, len, NULL, NULL);
-}
+//void gfx4desp32::MemCopy(uint8_t* to, uint8_t* from, uint32_t len){
+//	esp_async_memcpy(AMdriver, to, from, len, NULL, NULL);
+//}
 
 /****************************************************************************/
 /*!
