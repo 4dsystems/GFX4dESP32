@@ -27,7 +27,9 @@
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_psram.h"
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
 #include "soc/lcd_periph.h"
+#endif
 #include "hal/lcd_hal.h"
 #include "hal/lcd_ll.h"
 #include "rom/cache.h"
@@ -366,11 +368,13 @@ uint8_t gfx4desp32_rgb_panel::getPanelOrientation(void) { return rotation; }
 /****************************************************************************/
 void gfx4desp32_rgb_panel::Invert(bool Inv) {
     /*** Not sure how to deal with this on RGB displays ***/
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
     int panel_id = rgb_panel->panel_id;
     for (int i = 0; i < /*rgb_panel->data_width*/16; i++) {
         esp_rom_gpio_connect_out_signal(RGB_InvertFix[i], lcd_periph_rgb_signals.panels[panel_id].data_sigs[i],
             Inv, false);
     }
+#endif
 }
 
 /****************************************************************************/
