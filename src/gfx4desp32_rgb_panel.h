@@ -63,7 +63,12 @@ struct esp_rgb_panel_t {
     gdma_channel_handle_t dma_chan; // DMA channel handle
     esp_lcd_rgb_panel_vsync_cb_t on_vsync; // VSYNC event callback
     esp_lcd_rgb_panel_bounce_buf_fill_cb_t on_bounce_empty; // callback used to fill a bounce buffer rather than copying from the frame buffer
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+    esp_lcd_rgb_panel_frame_buf_complete_cb_t on_frame_buf_complete;
+#else
     esp_lcd_rgb_panel_bounce_buf_finish_cb_t on_bounce_frame_finish; // callback used to notify when the bounce buffer finish copying the entire frame
+#endif
+	//esp_lcd_rgb_panel_bounce_buf_finish_cb_t on_bounce_frame_finish; // callback used to notify when the bounce buffer finish copying the entire frame
     void* user_ctx;           // Reserved user's data of callback functions
     int x_gap;                // Extra gap in x coordinate, it's used when calculate the flush window
     int y_gap;                // Extra gap in y coordinate, it's used when calculate the flush window
