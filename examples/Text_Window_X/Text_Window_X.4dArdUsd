@@ -1,0 +1,78 @@
+﻿Version     0.0
+Platform    Gen4-ESP32-70CT-CLB-L
+PlatRes     480x800
+Depends
+end
+Options
+    Arduino_uSD
+    FQBN                         esp32:esp32:gen4-ESP32-S3R8n16:LoopCore=1,DebugLevel=none,CPUFreq=240,DisplayModel=esp32s3_70ct_clb,EraseFlash=none,EventsCore=1,FlashSize=16M,PartitionScheme=gen4esp32scheme4,UploadMode=default,UploadSpeed=921600,CDCOnBoot=default,DFUOnBoot=default,MSCOnBoot=default,USBMode=default
+    Speed                        9600
+    Checksum                     No
+    ResponseSize                 2
+    Multidrop                    No
+    Destination                  0
+    DestBank                     0
+    MainForm                     0
+    SndBuf                       0
+    ButtonDisable                No
+    SignedDigits                 No
+    MaxString                    75
+    ComPort                      0
+    ComTX1pinIdx                 0
+    ComRX1pinIdx                 0
+    GCxFormat                    JPEG
+    GCxDest                      Flash
+end
+Form
+    Name                         Form1
+    Alias                        Form1
+    Bgtype                       Color
+    Color                        BLACK
+    Image                        (None)
+    Source.Height                0
+    Source.Left                  0
+    Source.Top                   0
+    Source.Width                 0
+    OnActivate                   ''
+    OnCreate                     ''
+    OnRepeat                     ''
+    OnTouchMoving                ''
+    OnTouchPressed               ''
+    OnTouchReleased              ''
+end
+iFont
+    Name                         IFont1
+    Alias                        IFont1
+    Bold                         No
+    CharSet                      ANSI
+    FontLocation                 ProgramFlash
+    FontName                     'Noto Sans'
+    Italic                       No
+    Size                         -12
+    Strikethrough                No
+    Underline                    No
+end
+Keyboard
+    Name                         Keyboard1
+    Alias                        Keyboard1
+    AutoCapsDisplay              Yes
+    Fill                         (Default)
+    Font.Color                   BLACK
+    Font.Effects                 []
+    Font.Name                    Tahoma
+    Font.Size                    8
+    Font.Style                   []
+    Height                       210
+    HighlightCaps                BLACK
+    KeyboardType                 ktQWERTY
+    KeyDistance                  0
+    Left                         10
+    SmallFont.Color              BLACK
+    SmallFont.Effects            []
+    SmallFont.Name               Tahoma
+    SmallFont.Size               7
+    SmallFont.Style              []
+    Top                          260
+    Width                        780
+    OnChanged                    ''
+end
