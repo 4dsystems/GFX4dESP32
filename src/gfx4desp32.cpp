@@ -7293,7 +7293,7 @@ void gfx4desp32::LineAA(float xpos1, float ypos1, float xpos2, float ypos2, floa
             if (ex && alpha <= lineAAparam1) break;
             xx = cx - xpos1;
             h = fmaxf(fminf((xx * bax + yy * bay) / (bax * bax + bay * bay), 1.0f), 0.0f);
-            dx = xx - bax * h, dy = yy - bay * h;
+            dx = xx - bax * h; dy = yy - bay * h;
             alpha = xy1r - (sqrt(dx * dx + dy * dy) + h * dr);
             if (!(alpha <= lineAAparam1)) {
                 if (!ex) {
@@ -7346,7 +7346,7 @@ void gfx4desp32::LineAA(float xpos1, float ypos1, float xpos2, float ypos2, floa
             if (ex && alpha <= lineAAparam1) break;
             xx = cx - xpos1;
             h = fmaxf(fminf((xx * bax + yy * bay) / (bax * bax + bay * bay), 1.0f), 0.0f);
-            dx = xx - bax * h, dy = yy - bay * h;
+            dx = xx - bax * h; dy = yy - bay * h;
             alpha = xy1r - (sqrt(dx * dx + dy * dy) + h * dr);
             if (!(alpha <= lineAAparam1)) {
                 if (!ex) {
