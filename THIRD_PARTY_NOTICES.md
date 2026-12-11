@@ -23,6 +23,15 @@ Their notices must be retained when you redistribute this library.
   products under your own responsibility; redistributions of source code must
   retain the original copyright notice, which is kept in those files.
 
+## Noto Sans font (Text_Window_X example)
+- Files: `examples/Text_Window_X/Text_Window_X.ImgData/Noto Sans-12____A.font` and the
+  `IFont1` bitmap font array in `examples/Text_Window_X/Text_Window_XConst.h`
+- Upstream: https://github.com/notofonts/latin-greek-cyrillic
+- Copyright: 2022 The Noto Project Authors
+- License: SIL Open Font License, Version 1.1. The full license text is in
+  `examples/Text_Window_X/Text_Window_X.ImgData/OFL.txt` and must be retained.
+- Modifications by 4D Systems: converted to a 12 pt bitmap font by Workshop4.
+
 ## GT911 touch driver
 - Files: `src/GT911.h`, `src/GT911.cpp`, `src/GT911_Structs.h`
 - Derived from https://github.com/alex-code/GT911, which is based on
