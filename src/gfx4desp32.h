@@ -509,6 +509,18 @@ private:
     bool fntCmprsBkup;
     int8_t fnoBkup;
 	float deg2rad = 0.0174532925;
+	
+	// text parameter backups
+	int8_t tempf;
+	const uint8_t* tempfarray;
+	gfx4d_font tempfuSD;
+	bool tempfCompressed;
+	uint16_t tempFGcolor;
+	uint16_t tempBGcolor;
+	int16_t tempCurX;
+	int16_t tempCurY;
+	bool tempWrap;
+
 
 protected:
 #ifndef USE_LITTLEFS_FILE_SYSTEM
@@ -1108,6 +1120,8 @@ public:
 	bool OpenMJPEGvideoArray(uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, bool loop = false);
 	void OpenMJPEGvideo(float tfps, int x, int y);
 	int64_t PlayMJPEGnextFrame();
+	void storeTextParameters();
+	void restoreTextParameters();
 
     uint8_t GFX4dESP32_RED;
     uint8_t GFX4dESP32_BLUE;

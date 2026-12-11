@@ -973,6 +973,38 @@ void gfx4desp32::__restoreFont() {
     }
 }
 
+void gfx4desp32::storeTextParameters(){
+	tempf = fno;
+	if (fno == 0){
+		tempfuSD = gciFont;
+	}
+	if (fno == -1){
+		tempfarray = fontPtr;
+		tempfCompressed = fntCmprs;
+	}
+	tempFGcolor = textcolor;
+	tempBGcolor = textbgcolor;
+	tempCurX = cursor_x;
+	tempCurY = cursor_y;
+	tempWrap = wrap;
+}
+
+void gfx4desp32::restoreTextParameters(){
+	if (tempf == 1 || tempf == 2){
+	    Font(tempf);
+	}
+	if (tempf == 0){
+		Font(tempfuSD);
+	}
+	if (tempf == -1){
+		Font(tempfarray, tempfCompressed);
+	}
+	TextColor(tempFGcolor, tempBGcolor);
+	MoveTo(tempCurX, tempCurY);
+	wrap = tempWrap;
+}
+
+
 /****************************************************************************/
 /*!
   @brief  system font multiplier
@@ -7723,72 +7755,24 @@ void gfx4desp32::AngularImageRotary(int valdeg, int xc, int yc, int sa, int imag
 */
 /****************************************************************************/
 void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, const uint8_t* fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt, true);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, uint8_t fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, gfx4d_font fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters(); 
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, String* labels){
@@ -7797,11 +7781,6 @@ void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickR
   sa += 180;
   int tm = ticksMajor;
   if (tm == 0) tm = 1;
-  uint16_t tcol = textcolor;
-  uint16_t tbcol = textbgcolor;
-  int tx = cursor_x;
-  int ty = cursor_y;
-  bool twr = wrap;
   wrap = false;
   int dir = 0;
   int labCount = 0;  
@@ -7857,9 +7836,6 @@ void gfx4desp32::AngularScale(int x, int y, int sa, int ea, int ticks, int tickR
     tpos += tickGap;
   }
   if (needsEndWrite) EndWrite();
-  TextColor(tcol, tbcol);
-  cursor_x = tx; cursor_y = ty;
-  wrap = twr;
 }
 
 /****************************************************************************/

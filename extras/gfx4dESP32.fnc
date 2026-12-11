@@ -723,6 +723,21 @@ void gfx.TextColor(c [, b]), void; // Change text colour and, optionally, the ba
 // Notes 	: Change text colour and, optionally, the background colour.
 //
 
+void gfx.storeTextParameters(), void; // Saves the current font, text colours, cursor position and text wrap setting.
+// Syntax	: gfx.storeTextParameters();
+// Usage	: gfx.storeTextParameters();
+// Notes 	: Saves the current font, text colour, background colour, cursor position and text wrap setting
+//			: so they can be restored later with gfx.restoreTextParameters();
+//			: Only one set of parameters is kept; calling it again overwrites the previous one.
+//
+
+void gfx.restoreTextParameters(), void; // Restores the text parameters saved by gfx.storeTextParameters().
+// Syntax	: gfx.restoreTextParameters();
+// Usage	: gfx.restoreTextParameters();
+// Notes 	: Restores the font, text colour, background colour, cursor position and text wrap setting
+//			: saved by the last call to gfx.storeTextParameters();
+//
+
 void gfx.TextWrap(mode), void; // Enables or disables text wrap
 // Syntax	: gfx.TextWrap(mode);
 // Usage	: gfx.TextWrap(mode);
