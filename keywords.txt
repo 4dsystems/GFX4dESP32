@@ -38,6 +38,7 @@ gfx4desp32_ESP32_90	KEYWORD1
 gfx4desp32_ESP32_90T	KEYWORD1
 gfx4desp32_ESP32_90CT	KEYWORD1
 gfx4desp32_ESP32_90CT_CLB	KEYWORD1
+TextWindowX	KEYWORD1
 
 #######################################
 #	Methods	and	Functions	(KEYWORD2)
@@ -292,6 +293,29 @@ WrGRAMs	KEYWORD2
 write	KEYWORD2
 WriteLine	KEYWORD2
 XYposToDegree	KEYWORD2
+storeTextParameters	KEYWORD2
+restoreTextParameters	KEYWORD2
+create	KEYWORD2
+clear	KEYWORD2
+restore	KEYWORD2
+backspace	KEYWORD2
+setFont	KEYWORD2
+setColors	KEYWORD2
+setTextColor	KEYWORD2
+setBackgroundColor	KEYWORD2
+setAutoScroll	KEYWORD2
+commandAvailable	KEYWORD2
+readCommand	KEYWORD2
+clearCommandBuffer	KEYWORD2
+beginInput	KEYWORD2
+setCursorEnabled	KEYWORD2
+setCursorBlinkRate	KEYWORD2
+updateCursor	KEYWORD2
+keyIn	KEYWORD2
+setWordWrap	KEYWORD2
+MoveToXY	KEYWORD2
+printAt	KEYWORD2
+clearCommandHistory	KEYWORD2
 	
 #######################################	
 #	Constants	(LITERAL1)	
