@@ -1895,6 +1895,7 @@ void gfx4desp32::Open4dGFXtoPSRAM(String file4d) {
 		gciIsInPSRAM = true;
 		gciArraySize = fSize;
 		_Open4dGFXjpeg("", GCI_SYSTEM_JPEG_FLASH);
+		if (gciobjnum > 0) opgfx = 1;
 		return;
 	}
 	dat4d = file4d + ".dat";
@@ -1942,6 +1943,7 @@ void gfx4desp32::Open4dGFXtoPSRAM(String file4d) {
     }
     userImag.close();
     Open4dGFX(cache_DAT, cache_DAT_size, cache_GCI, cache_GCI_size);
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 /****************************************************************************/
@@ -1960,7 +1962,6 @@ void gfx4desp32::Open4dGFX(String file4d) {
     fnTemp.toUpperCase();
     if (fnTemp.indexOf(".GCJ") == (fnTemp.length() - 4)) {
 	    _Open4dGFXjpeg(file4d, GCI_SYSTEM_JPEG_USD);
-	    opgfx = 1;
     } else {  
         if (!gciImagesUsed) {
             gciImagesUsed = true;
@@ -1976,8 +1977,8 @@ void gfx4desp32::Open4dGFX(String file4d) {
             tuiExtra2 = (uint16_t*)malloc(MAX_WIDGETS << 1);
         }
         _Open4dGFX(file4d, false);
-        opgfx = 1;
     }
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 void gfx4desp32::_Open4dGFXjpeg(String file4d, uint8_t jpType){
@@ -2607,6 +2608,7 @@ void gfx4desp32::DrawWidget(uint32_t Index, int16_t uix, int16_t uiy,
 void gfx4desp32::UserImages2image(int16_t ui, int16_t val, int16_t range,
     bool orientation, int16_t gap1,
     int16_t gap2) {
+	if(!(opgfx)) return;
     if ((GCItype == GCI_SYSTEM_USD && (!userImag)) || (GCItype == GCI_SYSTEM_JPEG_USD && (!userImag)) ||
 		(GCItype == GCI_SYSTEM_PROGMEM && (!gcidatArray)) || (GCItype == GCI_SYSTEM_JPEG_FLASH && (!GCIarray)))
         return;
@@ -2646,6 +2648,7 @@ void gfx4desp32::UserImages2image(int16_t ui, int16_t val, int16_t range,
 void gfx4desp32::UserImages3image(int16_t ui, int16_t val, int16_t range,
     bool orientation, int16_t gap1, int16_t gap2,
     int32_t tc) {
+	if(!(opgfx)) return;
     if ((GCItype == GCI_SYSTEM_USD && (!userImag)) || (GCItype == GCI_SYSTEM_PROGMEM && (!gcidatArray)) || GCItype == GCI_SYSTEM_JPEG_USD || GCItype == GCI_SYSTEM_JPEG_FLASH) return;
     if (val > range)
         val = range;
@@ -2906,6 +2909,7 @@ void gfx4desp32::UserImage(uint16_t ui, int altx, int alty) {
 */
 /****************************************************************************/
 void gfx4desp32::UserImages(uint16_t uisnb, int16_t framenb) {
+	if(!(opgfx)) return;
 	tuiImageIndex[uisnb] = framenb;
     boolean setemp = sEnable;
     ScrollEnable(false);
@@ -2947,7 +2951,8 @@ void gfx4desp32::imageShow(uint16_t uisnb) {
 /****************************************************************************/
 void gfx4desp32::UserImages(uint16_t uis, int16_t frame, int offset,
     int16_t altx, int16_t alty) {
-    tuiImageIndex[uis] = frame;
+    if(!(opgfx)) return;
+	tuiImageIndex[uis] = frame;
     boolean setemp = sEnable;
     ScrollEnable(false);
     if (frame > (gciobjframes[uis] - 1) || frame < 0) {
@@ -3105,7 +3110,8 @@ void gfx4desp32::LedDigitsDisplay(int64_t newval, uint16_t index,
 /****************************************************************************/
 void gfx4desp32::UserImages(uint16_t uisnb, int16_t framenb, int16_t newx,
     int16_t newy) {
-    tuiImageIndex[uisnb] = framenb;
+    if(!(opgfx)) return;
+	tuiImageIndex[uisnb] = framenb;
     uimage = false;
     boolean setemp = sEnable;
     ScrollEnable(false);
@@ -3130,7 +3136,8 @@ void gfx4desp32::UserImages(uint16_t uisnb, int16_t framenb, int16_t newx,
 */
 /****************************************************************************/
 void gfx4desp32::UserImages(uint16_t uis, int16_t frame, int offset) {
-    tuiImageIndex[uis] = frame;
+    if(!(opgfx)) return;
+	tuiImageIndex[uis] = frame;
     boolean setemp = sEnable;
     ScrollEnable(false);
     if (frame > (gciobjframes[uis] - 1) || frame < 0) {
@@ -3157,7 +3164,8 @@ void gfx4desp32::UserImages(uint16_t uis, int16_t frame, int offset) {
 */
 /****************************************************************************/
 void gfx4desp32::UserImagesDR(uint16_t uino, int frames, int16_t uxpos,
-    int16_t uypos, int16_t uwidth, int16_t uheight) {
+	int16_t uypos, int16_t uwidth, int16_t uheight) {
+	if(!(opgfx)) return;
     if (uxpos >= width || uypos >= height || uxpos < 0 || uypos < 0)
         return;
     if (uwidth < 1 || uheight < 1)
@@ -7191,6 +7199,7 @@ void gfx4desp32::Open4dGFX(const uint8_t* DATa, uint32_t DATlen,
     gciArraySize = GCIlen;
     GCItype = GCI_SYSTEM_PROGMEM;
     Open4dGFX("gfx4dDummy");
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 void gfx4desp32::Open4dGFX(const uint8_t* JPEGa, uint32_t FLsize) {
@@ -7198,6 +7207,7 @@ void gfx4desp32::Open4dGFX(const uint8_t* JPEGa, uint32_t FLsize) {
     gciArraySize = FLsize;
     //GCItype = GCI_SYSTEM_JPEG_FLASH;
 	_Open4dGFXjpeg("", GCI_SYSTEM_JPEG_FLASH); 
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 void gfx4desp32::UserImageHide(int hndl) { UserImageHide(hndl, BLACK); }

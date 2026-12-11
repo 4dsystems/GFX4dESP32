@@ -564,7 +564,7 @@ protected:
     String gci4d = "################################";
     int16_t xic;
     int16_t yic;
-    uint16_t gciobjnum;
+    int16_t gciobjnum;
     uint8_t buff[SD_BUFF_SIZE + 100];
     bool sEnable;
     bool uimage;

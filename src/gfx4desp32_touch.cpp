@@ -100,7 +100,7 @@ void gfx4desp32_touch::Open4dGFX(const uint8_t* DATa, uint32_t DATlen,
     gciArraySize = GCIlen;
     GCItype = GCI_SYSTEM_PROGMEM;
     Open4dGFX("gfx4dDummy");
-	opgfx = 1;
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 void gfx4desp32_touch::Open4dGFX(const uint8_t* JPEGa, uint32_t FLsize) {
@@ -108,7 +108,7 @@ void gfx4desp32_touch::Open4dGFX(const uint8_t* JPEGa, uint32_t FLsize) {
     gciArraySize = FLsize;
     //GCItype = GCI_SYSTEM_JPEG_FLASH;
 	_Open4dGFXjpeg("", GCI_SYSTEM_JPEG_FLASH); 
-	opgfx = 1;
+	if (gciobjnum > 0) opgfx = 1;
 }
 
 void gfx4desp32_touch::_Open4dGFXjpeg(String file4d, uint8_t jpType){
@@ -124,7 +124,10 @@ void gfx4desp32_touch::_Open4dGFXjpeg(String file4d, uint8_t jpType){
 	    fSize = userImag.size();
 	#endif
 		//fSize = userImag.size();
-		if(!userImag) return;
+		if(!userImag){
+			gciobjnum = 0;
+			return;
+		}
     } else {
 	    fSize = gciArraySize;
 	    GCIseek(0);  
@@ -419,7 +422,7 @@ void gfx4desp32_touch::Open4dGFXtoPSRAM(String file4d) {
 		gciIsInPSRAM = true;
 		gciArraySize = fSize;
 		_Open4dGFXjpeg("", GCI_SYSTEM_JPEG_FLASH);
-		opgfx = 1;
+		if (gciobjnum > 0) opgfx = 1;
 		return;
 	}
 	dat4d = file4d + ".dat";
@@ -513,7 +516,7 @@ void gfx4desp32_touch::imageTouchEnable(int gcinum, boolean en) {
 }
 
 void gfx4desp32_touch::imageTouchEnable(int gcinum, boolean en, int type) {
-  if (opgfx) {
+  if (gciobjnum > 0) {
     gciobjtouchenable[gcinum] = (type << 4) | ((uint8_t)en & 0x0f);
   }
 }
@@ -521,7 +524,7 @@ void gfx4desp32_touch::imageTouchEnable(int gcinum, boolean en, int type) {
 void gfx4desp32_touch::imageTouchEnable(int gcinum, boolean en, int type,
   int frames, bool orientation, int gap1,
   int gap2, uint16_t tc) {
-  if (opgfx) {
+  if (gciobjnum > 0) {
     gciobjtouchenable[gcinum] = (type << 4) | ((uint8_t)en & 0x0f);
     gciobjframes[gcinum] = frames;
     tuiExtra1[gcinum] = ((orientation == true) << 15) + (gap1 << 8) + gap2;
@@ -531,7 +534,7 @@ void gfx4desp32_touch::imageTouchEnable(int gcinum, boolean en, int type,
 
 void gfx4desp32_touch::imageTouchEnableRange(int gcinumFrom, int gcinumTo,
   boolean en) {
-  if (opgfx) {
+  if (gciobjnum > 0) {
     for (int n = gcinumFrom; n <= gcinumTo; n++) {
       gciobjtouchenable[n] =
         (gciobjtouchenable[n] & 0xf0) | ((uint8_t)en & 0x0f);
@@ -541,7 +544,7 @@ void gfx4desp32_touch::imageTouchEnableRange(int gcinumFrom, int gcinumTo,
 
 void gfx4desp32_touch::imageTouchEnableRange(int gcinumFrom, int gcinumTo,
   boolean en, int type) {
-  if (opgfx) {
+  if (gciobjnum > 0) {
     for (int n = gcinumFrom; n <= gcinumTo; n++) {
       gciobjtouchenable[n] = (type << 4) | ((uint8_t)en & 0x0f);
     }
@@ -557,6 +560,7 @@ void gfx4desp32_touch::imageTouchEnableRange(int gcinumFrom, int gcinumTo,
 */
 /****************************************************************************/
 void gfx4desp32_touch::UserImages(uint16_t uisnb, int16_t framenb) {
+  if(!(opgfx)) return;
   tuiImageIndex[uisnb] = framenb;
   boolean setemp = sEnable;
   ScrollEnable(false);
@@ -867,7 +871,7 @@ bool gfx4desp32_touch::KeypadStatus(int keyType) {
 }
 
 int gfx4desp32_touch::imageTouched() {
-  if (opgfx) {
+  if (gciobjnum > 0) {
     return gciobjtouched;
   }
   else {
@@ -1012,6 +1016,7 @@ int16_t gfx4desp32_touch::imageAutoKnob(int hndl, int uix, int uiy, int minarc,
 }
 
 int16_t gfx4desp32_touch::getImageValue(uint16_t ui) {
+  if(!(opgfx)) return 0;
   if ((gciobjtouchenable[ui] >> 4) == TOGGLE4STATES)
     if (tuiImageIndex[ui])
       return 1;
